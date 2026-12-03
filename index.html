@@ -114,9 +114,15 @@ aside .btn{display:block;text-align:center;margin-top:6px}
 .js .reveal.in{opacity:1;transform:none}
 @media(max-width:1000px){.footer-main{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.footer-main{grid-template-columns:1fr}.footer-cta{padding:20px}}
+.mobile-label{display:none}
 @media (prefers-reduced-motion:reduce){.reveal{transition:none!important}.call-btn{animation:none}.social a:hover,.campus:hover{transform:none}}
 .fixed-cta{display:none}
 @media (max-width:860px){
+  header.top .wrap{height:auto;min-height:60px;padding-top:8px;padding-bottom:8px;align-items:center}
+  .brand{font-size:15px;line-height:1.25;max-width:48%}
+  header.top .btn{max-width:50%;padding:9px 13px;font-size:14px;line-height:1.25;text-align:center;white-space:normal}
+  .desktop-label{display:none}
+  .mobile-label{display:inline}
   .cols{grid-template-columns:1fr}
   aside.side{position:static}
   .pair{grid-template-columns:1fr}
@@ -133,7 +139,7 @@ aside .btn{display:block;text-align:center;margin-top:6px}
 
 <header class="top"><div class="wrap">
   <span class="brand">Đại học Đông Á · Tuyển sinh</span>
-  <a class="btn" href="https://donga.edu.vn/tuyensinh/dang-ky/xt-theo-truc-tuyen">Đăng ký nhận học bổng ngay</a>
+  <a class="btn" href="https://ts.uda.edu.vn/dk"><span class="desktop-label">Đăng ký xét tuyển ngay</span><span class="mobile-label">Đăng ký ngay</span></a>
 </div></header>
 <section class="hero">
   <!-- BANNER: dán đường dẫn ảnh vào src (khuyến nghị ~1920×600px). Để trống thì hiện nền gradient xanh. -->
@@ -142,7 +148,7 @@ aside .btn{display:block;text-align:center;margin-top:6px}
 <div class="wrap">
   <h1>Khối ngành Kinh doanh &amp; Quản lý</h1>
   <p>Khối ngành Kinh doanh &amp; Quản lý tại ĐH Đông Á đào tạo nhân lực quản trị hiện đại, sáng tạo và giàu năng lực số, đáp ứng nhu cầu của doanh nghiệp trong bối cảnh kinh tế toàn cầu.</p>
-  <a class="btn" href="https://donga.edu.vn/tuyensinh/dang-ky/xt-theo-truc-tuyen">Đăng ký xét tuyển ngay</a>
+  <a class="btn" href="https://ts.uda.edu.vn/dk">Đăng ký xét tuyển ngay</a>
 </div></section>
 
 
@@ -219,7 +225,7 @@ aside .btn{display:block;text-align:center;margin-top:6px}
   </div>
 
 </div></footer>
-<a class="btn fixed-cta" href="https://donga.edu.vn/tuyensinh/dang-ky/xt-theo-truc-tuyen">Xét tuyển ngay</a>
+<a class="btn fixed-cta" href="https://ts.uda.edu.vn/dk">Xét tuyển ngay</a>
 
 <script>
 /* ===== NỘI DUNG: sửa trực tiếp trong các chuỗi bên dưới =====
@@ -308,7 +314,7 @@ const MAJORS=[
  ["Kiểm định","Chương trình đào tạo ngành Quản trị nhân lực đạt chuẩn kiểm định chất lượng giáo dục của Bộ Giáo dục và đào tạo Việt Nam."]]}
 ];
 
-const LINK="https://donga.edu.vn/tuyensinh/dang-ky/xt-theo-truc-tuyen";
+const LINK="https://ts.uda.edu.vn/dk";
 const slug=i=>"nganh-"+(i+1);
 const rows=a=>"<table>"+a.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")+"</table>";
 const block=b=>b[0]==="image"
