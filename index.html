@@ -14,7 +14,7 @@
   --bg:#f5f8fc;
   --card:#ffffff;
   --text:#000000;
-  --muted:#5b6b7e;
+  --muted:#000000;
   --line:#dbe4ef;
   --radius:14px;
 }
@@ -33,7 +33,8 @@ a{color:inherit}
 #sakura-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:9;pointer-events:none;opacity:.72}
 header.top{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
-.brand{font-weight:700;color:var(--primary)}
+.brand{display:flex;align-items:center;min-width:0;font-weight:700;color:var(--primary)}
+.brand img{display:block;width:auto;height:42px;max-width:180px;object-fit:contain}
 .hero-banner{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .hero-overlay{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,color-mix(in srgb,var(--primary-dark) 92%,transparent) 0%,color-mix(in srgb,var(--primary-dark) 60%,transparent) 50%,color-mix(in srgb,var(--primary-dark) 10%,transparent) 100%)}
 .hero-banner[src=""]{display:none}
@@ -57,7 +58,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;h
 @media(max-width:1000px){.lead-form{grid-template-columns:repeat(3,minmax(0,1fr))}.lead-form .btn{grid-column:span 1}}
 @media(max-width:600px){.lead-form{grid-template-columns:1fr 1fr}.lead-form input[type="email"],.lead-form select,.lead-form .btn,.lead-form-status{grid-column:1/-1}}
 .intro h2{font-size:26px;margin:0 0 8px;color:var(--primary)}
-.intro p{color:var(--muted);max-width:760px; text-align:justify;}
+.intro p{color:var(--muted);max-width:1080px; text-align:justify;}
 .chips{list-style:none;padding:0;margin:20px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .chips a{display:block;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600;font-size:14px}
 .chips a:hover{border-color:var(--accent);color:var(--accent)}
@@ -120,6 +121,7 @@ aside .btn{display:block;text-align:center;margin-top:6px}
 @media (max-width:860px){
   header.top .wrap{height:auto;min-height:60px;padding-top:8px;padding-bottom:8px;align-items:center}
   .brand{font-size:15px;line-height:1.25;max-width:48%}
+  .brand img{height:36px;max-width:min(42vw,160px)}
   header.top .btn{max-width:50%;padding:9px 13px;font-size:14px;line-height:1.25;text-align:center;white-space:normal}
   .desktop-label{display:none}
   .mobile-label{display:inline}
@@ -138,7 +140,7 @@ aside .btn{display:block;text-align:center;margin-top:6px}
 <canvas id="sakura-canvas" aria-hidden="true"></canvas>
 
 <header class="top"><div class="wrap">
-  <span class="brand">Đại học Đông Á · Tuyển sinh</span>
+  <span class="brand"><img src="img-kdql/logo-uda-2026.png" alt="logo-dai-hoc-dong-a"></span>
   <a class="btn" href="https://ts.uda.edu.vn/dk"><span class="desktop-label">Đăng ký xét tuyển ngay</span><span class="mobile-label">Đăng ký ngay</span></a>
 </div></header>
 <section class="hero">
@@ -155,6 +157,7 @@ aside .btn{display:block;text-align:center;margin-top:6px}
 <section class="lead-form-section"><div class="wrap">
   <form class="lead-form" id="lead-form">
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="tab" value="KHOI-KDQL">
     <input name="fullName" autocomplete="name" placeholder="Họ và Tên" aria-label="Họ và tên" required>
     <input name="cccd" inputmode="numeric" autocomplete="off" placeholder="CCCD" aria-label="CCCD" pattern="[0-9]{9,12}" title="CCCD gồm 9 hoặc 12 chữ số" required>
     <input name="phone" type="tel" autocomplete="tel" placeholder="Số điện thoại" aria-label="Số điện thoại" pattern="[0-9+ .\(\)\-]{9,16}" required>
@@ -234,30 +237,20 @@ aside .btn{display:block;text-align:center;margin-top:6px}
    Nội dung là chuỗi → đoạn văn; là mảng [...] → danh sách gạch đầu dòng. */
 const COMBO="A00; A01; A07; C03; C04; D01; D10; X01; X02; X17; X21";
 const MAJORS=[
-{name:"Quản trị kinh doanh",cta:"Đăng ký xét tuyển <br>ngành Quản trị Kinh doanh",combo:COMBO,
- dn:[["Quản trị kinh doanh","340101"],["Kinh doanh thương mại","3401011"],["Kinh doanh số","3401012"],["Kinh doanh quốc tế","3401013"]],
+
+/* ===== NGÀNH 1: Quản trị kinh doanh ===== */
+{name:"Quản trị kinh doanh",cta:"Đăng ký xét tuyển <br>ngành Quản trị Kinh doanh",combo:'A00; A01; A07; C03; C04; D01; D10; X01; X02; X17; X21',
+ dn:[["Quản trị kinh doanh","340101"],["•	Kinh doanh thương mại","3401011"],["cKinh doanh số","3401012"],["• Kinh doanh quốc tế","3401013"]],
  dl:[["Quản trị kinh doanh","340101DL"]],
  blocks:[
- ["Cơ hội nghề nghiệp",["Làm việc trong lĩnh vực bán lẻ, thương mại điện tử, phân tích dữ liệu kinh doanh, digital marketing, quản lý điều hành các doanh nghiệp.","Đảm nhận các vị trí công việc chuyên viên bán hàng cho khách hàng tiêu dùng và khách hàng tổ chức tại các phòng kinh doanh;","Chuyên viên xuất nhập khẩu tại các đơn vị sản xuất kinh doanh, các công ty thương mại, xuất nhập khẩu;","Chuyên viên logistics tại các đơn vị dịch vụ, đại lý vận tải tàu biển, hàng không; chuyên viên marketing, quan hệ công chúng và tổ chức sự kiện..."]],
+ ["Chuyên ngành","Quản trị kinh doanh, Kinh doanh thương mại, Kinh doanh số"],
  ["image","img-kdql/kdql-quan-tri-kinh-doanh (1).jpg","Hình ảnh ngành Quản trị kinh doanh"],
- ["Năng lực đạt được",["Sinh viên có năng lực hoạch định chiến lược kinh doanh; tổ chức kinh doanh; tổ chức các hoạt động marketing – truyền thông; có kỹ năng ngoại ngữ.","Thành thạo nghiệp vụ marketing - truyền thông, phát triển thị trường, chăm sóc khách hàng; xuất nhập khẩu; logistics & quản lý chuỗi cung ứng, hoạch định chiến lược công ty."]],
+ ["Chuyên môn trong ngành",["Nghiên cứu thị trường, Marketing, Digital Marketing, Marketing quốc tế.", "Quản trị bán hàng, Quản trị phân phối, Quản trị thương mại, Thương mại điện tử.", "Quản trị doanh nghiệp, Quản trị nhân sự, Quản trị chiến lược, Phân tích hoạt động kinh doanh.", "Ứng dụng AI trong kinh doanh, Chuyển đổi số doanh nghiệp.", "Kinh doanh xuất nhập khẩu, Nghiệp vụ xuất nhập khẩu, Giao nhận hàng hóa quốc tế, Thanh toán quốc tế.", "Quản trị chuỗi cung ứng, Quản trị chuỗi cung ứng toàn cầu, Quản trị kinh doanh quốc tế, Hải quan và Logistics."]],
  ["image","img-kdql/kdql-quan-tri-kinh-doanh (2).jpg","Hình ảnh ngành Quản trị kinh doanh"],
- ["Chuyên ngành","Các chuyên ngành: Quản trị kinh doanh, Kinh doanh thương mại, Kinh doanh số"],
- ["Chuyên môn trong ngành","Nghiên cứu thị trường, Phân tích hoạt động kinh doanh, Quản trị chuỗi cung ứng, Quản trị doanh nghiệp, Quản trị và vận hành doanh nghiệp số, Chiến lược và đổi mới sáng tạo số, Khởi nghiệp và đổi mới sáng tạo số."],
- ["Kiểm định","Chương trình đào tạo ngành Quản trị kinh doanh đạt chuẩn kiểm định chất lượng giáo dục của Bộ Giáo dục và đào tạo Việt Nam."]]},
-{name:"Marketing",cta:"Đăng ký xét tuyển <br>ngành Marketing",combo:COMBO,
- dn:[["Marketing","340115"],["* Digital Marketing","3401151"],["* Marketing truyền thông","3401152"]],
- dl:[["Marketing","340115DL"],["* Digital Marketing","3401151DL"]],
- blocks:[
- ["Giới thiệu",["Marketing là một trong những lĩnh vực năng động và có tốc độ phát triển nhanh nhất hiện nay. Sinh viên tốt nghiệp ngành Marketing không chỉ có kiến thức chuyên môn vững vàng mà còn sở hữu tư duy sáng tạo, khả năng bắt nhịp nhanh với xu hướng thị trường từ đó mở ra hàng loạt cơ hội nghề nghiệp hấp dẫn trong doanh nghiệp, agency truyền thông, các tổ chức phi lợi nhuận và cả môi trường khởi nghiệp.","Chương trình đào tạo được thiết kế theo hướng thực tiễn, hiện đại, hội nhập quốc tế, giúp sinh viên phát triển toàn diện qua 5 nhóm học phần cốt lõi: Nghiên cứu thị trường, Sáng tạo sản phẩm truyền thông, Truyền thông marketing tích hợp, Marketing số và Quản trị marketing"]],
- ["image","img-kdql/kdql-marketing (1).jpg","Hình ảnh ngành Marketing"],
- ["Cơ hội nghề nghiệp","Sau khi tốt nghiệp, sinh viên có thể đảm nhận nhiều vị trí hấp dẫn như: Chuyên viên nghiên cứu thị trường, Chuyên viên Digital Marketing, Content Creator, Chuyên viên truyền thông – quảng cáo, Quản trị thương hiệu, Quản lý marketing hoặc tự khởi nghiệp với các dự án kinh doanh sáng tạo."],
- ["image","img-kdql/kdql-marketing (2).jpg","Hình ảnh ngành Marketing"],
- ["Những điểm nổi bật của chương trình đào tạo ngành Marketing",["Cấu trúc chương trình tiên tiến, bám sát nhu cầu doanh nghiệp","Tăng cường trải nghiệm thực tế và kỹ năng nghề nghiệp","Giảng dạy bởi đội ngũ chuyên gia và giảng viên giàu kinh nghiệm","Ứng dụng công nghệ & Marketing số xuyên suốt chương trình","Định hướng nghề nghiệp rõ ràng hỗ trợ khởi nghiệp sáng tạo"]],
- ["","Chương trình đào tạo Marketing được thiết kế theo hướng hiện đại, thực tiễn, hội nhập quốc tế, giúp sinh viên không chỉ học kiến thức mà còn làm chủ kỹ năng nghề nghiệp ngay từ khi ngồi trên ghế nhà trường."],
- ["image","img-kdql/kdql-marketing (3).jpg","Hình ảnh ngành Marketing"],
- ["Chuyên môn trong ngành","Quản trị thương hiệu, Truyền thông Marketing tích hợp (IMC - Integrated Marketing Communications), Xây dựng sản phẩm truyền thông, Quản trị bán hàng và phân phối, Nghiên cứu thị trường, phát triển sản phẩm mới, Thiết kế đồ hoạ và nội dung số (Social Media: Facebook Ads, Google Ads, Zalo OA, TikTok, Youtube, Email Marketing, Chatbot, Landing Page,...)"]]},
-{name:"Thương mại điện tử",cta:"Đăng ký xét tuyển <br>ngành Thương mại điện tử",combo:COMBO,
+ ["Điểm nối bật của chương trình đào tạo","Chương trình đào tạo ngành Quản trị kinh doanh đạt chuẩn kiểm định chất lượng theo tiêu chuẩn AUN-QA (ASEAN University Network – Quality Assurance)."]]},
+
+/* ===== NGÀNH 2: Thương mại điện tử ===== */
+{name:"Thương mại điện tử",cta:"Đăng ký xét tuyển <br>ngành Thương mại điện tử",combo:"A00; A01; A07; C03; C04; D01; D10; X01; X02; X17; X21",
  dn:[["Thương mại điện tử","340122"]],dl:[["Thương mại điện tử","340122DL"]],
  blocks:[
  ["Chuyên môn trong ngành","Quản trị doanh nghiệp thương mại điện tử, Phân tích dữ liệu khách hàng trong TMĐT, Kinh doanh quốc tế và TMĐT xuyên biên giới, Công nghệ và ứng dụng TMĐT, Thanh toán điện tử và tài chính số, Quản trị sàn giao dịch, bán hàng trực tuyến, Logistics và chuỗi cung ứng trong TMĐT."],
@@ -265,7 +258,21 @@ const MAJORS=[
  ["Năng lực đạt được","Sinh viên có năng lực ứng dụng công nghệ mạng máy tính vào nghiên cứu thị trường, thành thạo trong xây dựng chiến lược Marketing online; vận hành nghiệp vụ kinh doanh trực tuyến; phát triển hệ thống web thương mại điện tử; được trang bị các phương pháp phân tích, thiết kế hệ thống kinh doanh số, logistics & chuỗi cung ứng số."],
  ["image","img-kdql/kdql-thuong-mai-dien-tu (2).jpg","Hình ảnh ngành Thương mại điện tử"],
  ["Cơ hội nghề nghiệp","Chuyên viên thương mại điện tử, kinh doanh số, marketing số, logistics & quản lý chuỗi cung ứng số, quản trị và phát triển các hệ thống giao dịch thương mại tại cơ quan và doanh nghiệp (hành chính sự nghiệp, ngân hàng, viễn thông, hàng không, xây dựng...); khởi nghiệp với công ty kinh doanh trực tuyến của riêng mình."]]},
-{name:"Logistics và quản lý chuỗi cung ứng",cta:"Đăng ký xét tuyển <br>ngành Logistics",combo:COMBO,
+
+/* ===== NGÀNH 3: Truyền thông đa phương tiện ===== */
+{name:"Truyền thông đa phương tiện",cta:"Đăng ký xét tuyển ngành <br>Truyền thông đa phương tiện",combo:"A00; A01; C00; C04; D01; D14; X01; X02; X17; X21; X26",
+ dn:[["Truyền thông đa phương tiện","320104"],["•	Quan hệ công chúng","3201041"],["•	Sáng tạo quảng cáo","3201042"]],
+ dl:[["Truyền thông đa phương tiện","320104DL"]],
+ blocks:[
+ ["Chuyên ngành","Quan hệ công chúng, Sáng tạo quảng cáo."],
+ ["Chuyên môn trong ngành",["Xây dựng nội dung (Content), kịch bản, sản xuất sản phẩm truyền thông (Bài viết dạng báo chí, bài PR, Hình ảnh, Video).", "Kỹ thuật sản xuất sản phẩm (Nhiếp ảnh & xử lý hình ảnh, Video, Thiết kế đồ họa truyền thông, Thiết kế giao diện số, Làm phim…)", "Sản xuất nội dung truyền thông (2D/3D)", "Thiết kế đồ hoạ và nội dung số (SocialMedia: Facebook Ads, Google Ads, Zalo OA, TikTok, YouTube, Email Marketing, Chatbot, Landing Page, …)", "Quản trị truyền thông và thương hiệu (Sự kiện, Branding, truyền thông và xử lý khủng hoảng)", "Chiến lược truyền thông số doanh nghiệp", "Quảng cáo và tiếp thị kỹ thuật số", "Công nghệ đa phương tiện", "Quản lý giải trí và sự kiện", "Quan hệ báo chí và công chúng"]],
+ ["Cơ hội nghề nghiệp","Quản trị truyền thông trong doanh nghiệp, Thiết kế đồ họa, Họa sĩ minh họa, Họa sĩ trình bày, Chuyên viên truyền thông, tổ chức sự kiện, Copywriter, Content marketing, Chuyên viên Digital Marketing, Quản trị thương hiệu,..."],
+ ["image","img-kdql/kdql-truyen-thong-da-phuong-tien (1).jpg","Hình ảnh ngành truyền thông đa phương tiện"],
+ ["Năng lực & trải nghiệm",["Sinh viên có năng lực nghề nghiệp báo chí, truyền thông, tổ chức sự kiện, PR, dẫn chương trình, làm phim, thiết kế đồ họa, quảng cáo, sáng tạo các sản phẩm truyền thông, xây dựng thương hiệu doanh nghiệp...","Sinh viên thực hành tại studio, thực tập và làm việc với các đài truyền hình, cơ quan báo chí, công ty tổ chức sự kiện; tham gia talkshow với các chuyên gia hàng đầu về truyền thông, MC nổi tiếng; tham gia CLB Truyền thông"]],
+ ["image","img-kdql/kdql-truyen-thong-da-phuong-tien (2).jpg","Hình ảnh ngành truyền thông đa phương tiện"]]},
+
+/* ===== NGÀNH 4: Logistics và quản lý chuỗi cung ứng ===== */
+{name:"Logistics và quản lý chuỗi cung ứng",cta:"Đăng ký xét tuyển <br>ngành Logistics",combo:"A00; A01; A07; C03; C04; D01; D10; X01; X02; X17; X21",
  dn:[["Logistics và quản lý chuỗi cung ứng","340123"]],dl:[["Logistics và quản lý chuỗi cung ứng","340123DL"]],
  blocks:[
  ["Chuyên môn trong ngành","Quản lý điều hành kho bãi, Quản trị mua hàng, hoạch định nhu cầu vật tư (MRP), Đàm phán và thanh toán quốc tế, Ứng dụng công nghệ số trong logistics, Thiết kế và vận hành chuỗi cung ứng, Quản lý vận tải và giao nhận hàng hóa quốc tế"],
@@ -273,44 +280,54 @@ const MAJORS=[
  ["Năng lực đạt được","Người học có chuyên môn sâu trong lĩnh vực logistics và quản lý chuỗi cung ứng; Phân tích, đánh giá, thiết kế, vận hành và cải tiến các hệ thống logistics và chuỗi cung ứng, thực hiện nghiệp vụ bổ trợ như khai báo hải quan, nghiệp vụ xuất nhập khẩu...có khả năng làm việc độc lập và phối hợp nhóm, sáng tạo trong giải quyết những vấn đề thuộc lĩnh vực logistics và quản lý chuỗi cung ứng."],
  ["image","img-kdql/kdql-logistics (2).jpg","Hình ảnh ngành Logistics"],
  ["Cơ hội nghề nghiệp","Kinh doanh kho hàng; Thu mua và quản trị chuỗi cung ứng; Kinh doanh dịch vụ vận tải và giao nhận hàng hóa với mọi phương thức; Đại lý khai báo hải quan; Kinh doanh dịch vụ logistics, forwarder; Làm việc tại các công ty đa quốc gia, tham gia vào chuỗi cung ứng và dịch vụ logistics toàn cầu."]]},
-{name:"Truyền thông đa phương tiện",cta:"Đăng ký xét tuyển ngành <br>Truyền thông đa phương tiện",combo:"A00; A01; C00; C04; D01; D14; X01; X02; X17; X21; X26",
- dn:[["Truyền thông đa phương tiện","320104"],["* Quan hệ công chúng","3201041"],["* Sáng tạo quảng cáo","3201042"]],
- dl:[["Truyền thông đa phương tiện","320104DL"]],
+
+ /* ===== NGÀNH 5: Marketing ===== */
+{name:"Marketing",cta:"Đăng ký xét tuyển <br>ngành Marketing",combo:"A00; A01; A07; C03; C04; D01; D10; X01; X02; X17; X21",
+ dn:[["Marketing","340115"],["•	Digital Marketing","3401151"],["•	Marketing truyền thông","3401152"]],
+ dl:[["Marketing","340115DL"],["•	Digital Marketing","3401151DL"]],
  blocks:[
- ["Cơ hội nghề nghiệp","Quản trị truyền thông trong doanh nghiệp, Thiết kế đồ họa, Họa sĩ minh họa, Họa sĩ trình bày, Chuyên viên truyền thông, tổ chức sự kiện, Copywriter, Content marketing, Chuyên viên Digital Marketing, Quản trị thương hiệu,..."],
- ["image","img-kdql/kdql-truyen-thong-da-phuong-tien (1).jpg","Hình ảnh ngành truyền thông đa phương tiện"],
- ["Năng lực & trải nghiệm",["Sinh viên có năng lực nghề nghiệp báo chí, truyền thông, tổ chức sự kiện, PR, dẫn chương trình, làm phim, thiết kế đồ họa, quảng cáo, sáng tạo các sản phẩm truyền thông, xây dựng thương hiệu doanh nghiệp...","Sinh viên thực hành tại studio, thực tập và làm việc với các đài truyền hình, cơ quan báo chí, công ty tổ chức sự kiện; tham gia talkshow với các chuyên gia hàng đầu về truyền thông, MC nổi tiếng; tham gia CLB Truyền thông"]],
- ["image","img-kdql/kdql-truyen-thong-da-phuong-tien (2).jpg","Hình ảnh ngành truyền thông đa phương tiện"],
- ["Chuyên ngành","Truyền thông đa phương tiện, Quan hệ công chúng & Quản trị sự kiện, Truyền thông doanh nghiệp."],
- ["Chuyên môn trong ngành","Xây dựng nội dung (Content), kịch bản, sản xuất sản phẩm truyền thông (Bài viết dạng báo chí, bài PR, Hình ảnh, Video), Kỹ thuật sản xuất sản phẩm (Nhiếp ảnh & xử lý hình ảnh, Video, Thiết kế đồ họa truyền thông, Thiết kế giao diện số, Làm phim…), Sản xuất nội dung truyền thông (2D/3D), Thiết kế đồ hoạ và nội dung số (SocialMedia: Facebook Ads, Google Ads, Zalo OA, TikTok, YouTube, Email Marketing, Chatbot, Landing Page, …), Quản trị truyền thông và thương hiệu (Sự kiện, Branding, truyền thông và xử lý khủng hoảng), Chiến lược truyền thông số doanh nghiệp, Quảng cáo và tiếp thị kỹ thuật số, Công nghệ đa phương tiện, Quản lý giải trí và sự kiện, Quan hệ báo chí và công chúng"]]},
-{name:"Tài chính ngân hàng",cta:"Đăng ký xét tuyển <br>ngành Tài chính ngân hàng",combo:COMBO,
+ ["Giới thiệu",["Marketing là một trong những lĩnh vực năng động và có tốc độ phát triển nhanh nhất hiện nay. Sinh viên tốt nghiệp ngành Marketing không chỉ có kiến thức chuyên môn vững vàng mà còn sở hữu tư duy sáng tạo, khả năng bắt nhịp nhanh với xu hướng thị trường từ đó mở ra hàng loạt cơ hội nghề nghiệp hấp dẫn trong doanh nghiệp, agency truyền thông, các tổ chức phi lợi nhuận và cả môi trường khởi nghiệp.","Chương trình đào tạo được thiết kế theo hướng thực tiễn, hiện đại, hội nhập quốc tế, giúp sinh viên phát triển toàn diện qua 5 nhóm học phần cốt lõi: Nghiên cứu thị trường, Sáng tạo sản phẩm truyền thông, Truyền thông marketing tích hợp, Marketing số và Quản trị marketing"]],
+ ["Chuyên môn trong ngành",["Quản trị thương hiệu", "Truyền thông Marketing tích hợp (IMC - Integrated Marketing Communications)", "Xây dựng sản phẩm truyền thông", "Quản trị bán hàng và phân phối", "Nghiên cứu thị trường", "phát triển sản phẩm mới", "Thiết kế đồ hoạ và nội dung số (Social Media: Facebook Ads, Google Ads, Zalo OA, TikTok, Youtube, Email Marketing, Chatbot, Landing Page,...)"]],
+ ["image","img-kdql/kdql-marketing (1).jpg","Hình ảnh ngành Marketing"],
+ ["Cơ hội nghề nghiệp","Sau khi tốt nghiệp, sinh viên có thể đảm nhận nhiều vị trí hấp dẫn như: Chuyên viên nghiên cứu thị trường, Chuyên viên Digital Marketing, Content Creator, Chuyên viên truyền thông – quảng cáo, Quản trị thương hiệu, Quản lý marketing hoặc tự khởi nghiệp với các dự án kinh doanh sáng tạo."],
+ ["image","img-kdql/kdql-marketing (2).jpg","Hình ảnh ngành Marketing"],
+ ["Những điểm nổi bật của chương trình đào tạo ngành Marketing",["Cấu trúc chương trình tiên tiến, bám sát nhu cầu doanh nghiệp","Tăng cường trải nghiệm thực tế và kỹ năng nghề nghiệp","Giảng dạy bởi đội ngũ chuyên gia và giảng viên giàu kinh nghiệm","Ứng dụng công nghệ & Marketing số xuyên suốt chương trình","Định hướng nghề nghiệp rõ ràng hỗ trợ khởi nghiệp sáng tạo"]],
+ ["","Chương trình đào tạo Marketing được thiết kế theo hướng hiện đại, thực tiễn, hội nhập quốc tế, giúp sinh viên không chỉ học kiến thức mà còn làm chủ kỹ năng nghề nghiệp ngay từ khi ngồi trên ghế nhà trường."],
+ ["image","img-kdql/kdql-marketing (3).jpg","Hình ảnh ngành Marketing"]]},
+
+/* ===== NGÀNH 6: Kế toán ===== */
+{name:"Kế toán",cta:"Đăng ký xét tuyển <br>ngành Kế toán",combo:COMBO,
+ dn:[["Kế toán","340301"],["* Kiểm toán","3403011"]],
+ dl:[["Kế toán","340301DL"]],
+ blocks:[
+ ["Chuyên môn trong ngành",["Kiểm toán viên tại công ty kiểm toán độc lập trong và ngoài nước", "Kiểm toán viên nhà nước", "Kiểm soát bộ", "kiểm toán viên nội bộ", "Kế toán tổng hợp", "Kế toán doanh nghiệp sản xuất", "Kế toán thuế", "Tài chính doanh nghiệp."]],
+ ["Năng lực đạt được","Sinh viên được trang bị kiến thức chuyên sâu về kế toán, thuế, tài chính và kiểm toán; có năng lực thực hiện toàn bộ công tác kế toán như lập Báo cáo tài chính, Báo cáo thuế, Báo cáo quản trị…"],
+ ["image","img-kdql/kdql-ke-toan (1).png","Hình ảnh ngành kế toán"],
+ ["Cơ hội nghề nghiệp","Kế toán tổng hợp, Kế toán viên các phần hành, Chuyên viên tài chính – thuế, Kiểm toán viên tại doanh nghiệp kiểm toán, Chuyên gia tư vấn kế toán – kiểm toán – thuế."],
+ ["image","img-kdql/kdql-ke-toan (2).png","Hình ảnh ngành kế toán"],
+ ["Điểm nổi bật của chương trình đào tạo","Chương trình đào tạo ngành Kế toán đạt chuẩn kiểm định chất lượng theo tiêu chuẩn AUN-QA (ASEAN University Network – Quality Assurance)."]]}, 
+
+ /* ===== NGÀNH 7: Tài chính ngân hàng ===== */
+{name:"Tài chính ngân hàng",cta:"Đăng ký xét tuyển <br>ngành Tài chính ngân hàng",combo:"A00; A01; A07; C03; C04; D01; D10; X01; X02; X17; X21",
  dn:[["Tài chính ngân hàng","340201"],["* Công nghệ tài chính (Fintech)","3402011"]],dl:[],
  blocks:[
- ["Chuyên môn trong ngành","Tư vấn tài chính; Phân tích tài chính, Tài chính dự án; Tài chính đầu tư, Quản lý ngân sách, quỹ đầu tư, danh mục đầu tư, Định giá doanh nghiệp, Ngân hàng thương mại (Tín dụng, thanh toán quốc tế, kiểm soát viên, kế toán ngân hàng…), Công nghệ tài chính (Fintech), Kế toán doanh nghiệp."],
+ ["Chuyên môn trong ngành",["Tư vấn tài chính", "Phân tích tài chính", "Tài chính dự án", "Tài chính đầu tư", "Quản lý ngân sách", "quỹ đầu tư", "danh mục đầu tư", "Định giá doanh nghiệp", "Ngân hàng thương mại (Tín dụng, thanh toán quốc tế, kiểm soát viên, kế toán ngân hàng…)", "Công nghệ tài chính (Fintech)", "Kế toán doanh nghiệp."]],
  ["image","img-kdql/kdql-tai-chinh-ngan-hang (1).jpg","Hình ảnh ngành tài chính ngân hàng"],
  ["Năng lực đạt được","Sinh viên có khả năng nghiên cứu và tích lũy kiến thức chuyên sâu, phát triển các kỹ năng, phương pháp triển khai và nghiệp vụ về tài chính doanh nghiệp, đầu tư, quản trị ngân hàng, cấu trúc vốn, cơ chế vận hành và quản lý của hệ thống tài chính và tiền tệ, xây dựng mô hình dự báo và quản trị rủi ro toàn diện."],
  ["image","img-kdql/kdql-tai-chinh-ngan-hang (2).png","Hình ảnh ngành tài chính ngân hàng"],
  ["Chuyên ngành","Tài chính - Ngân hàng, Công nghệ tài chính (Fintech)."],
  ["Cơ hội nghề nghiệp",["Chuyên viên tài chính;","Chuyên viên giao dịch, tín dụng, quản trị rủi ro tại các ngân hàng thương mại, tổ chức tín dụng, công ty chứng khoán, công ty bảo hiểm;","Chuyên viên thẩm định dự án, định giá tài sản, quản trị rủi ro tài chính, tư vấn tài chính và đầu tư tại các quỹ đầu tư, ngân hàng đầu tư, doanh nghiệp."]],
  ["Kiểm định","Chương trình đào tạo ngành Tài chính ngân hàng đạt chuẩn kiểm định chất lượng giáo dục của Bộ Giáo dục và đào tạo Việt Nam."]]},
-{name:"Kế toán",cta:"Đăng ký xét tuyển <br>ngành Kế toán",combo:COMBO,
- dn:[["Kế toán","340301"],["* Kiểm toán","3403011"]],
- dl:[["Kế toán","340301DL"]],
- blocks:[
- ["Năng lực đạt được","Sinh viên được trang bị kiến thức chuyên sâu về kế toán, thuế, tài chính và kiểm toán; có năng lực thực hiện toàn bộ công tác kế toán như lập Báo cáo tài chính, Báo cáo thuế, Báo cáo quản trị…"],
- ["image","img-kdql/kdql-ke-toan (1).png","Hình ảnh ngành kế toán"],
- ["Cơ hội nghề nghiệp","Kế toán tổng hợp, Kế toán viên các phần hành, Chuyên viên tài chính – thuế, Kiểm toán viên tại doanh nghiệp kiểm toán, Chuyên gia tư vấn kế toán – kiểm toán – thuế."],
- ["image","img-kdql/kdql-ke-toan (2).png","Hình ảnh ngành kế toán"],
- ["Chuyên môn trong ngành","Kiểm toán viên tại công ty kiểm toán độc lập trong và ngoài nước, Kiểm toán viên nhà nước, Kiểm soát bộ, kiểm toán viên nội bộ, Kế toán tổng hợp, Kế toán doanh nghiệp sản xuất, Kế toán thuế, Tài chính doanh nghiệp."],
- ["Điểm nổi bật",["Được rèn luyện kỹ năng nghề nghiệp và kỹ năng mềm trong môi trường mô phỏng doanh nghiệp với phần mềm kế toán và công nghệ AI hiện đại.","Chương trình đào tạo ngành Kế toán đạt chuẩn kiểm định chất lượng giáo dục của Bộ Giáo dục và đào tạo Việt Nam, đến đào tạo cử nhân kế toán chuyên nghiệp – thích ứng thời kỳ chuyển đổi số.."]]]},
-{name:"Quản trị nhân lực",cta:"Đăng ký xét tuyển <br>ngành Quản trị nhân lực",combo:"A07; C00; C04; D01; D09; D10 D14; X01; X02; X25; X78",
+
+  /* ===== NGÀNH 8: Quản trị nhân lực ===== */
+{name:"Quản trị nhân lực",cta:"Đăng ký xét tuyển <br>ngành Quản trị nhân lực",combo:"A07; C00; C04; D01; D09; D10; D14; X01; X02; X25; X78",
  dn:[["Quản trị nhân lực","340404"]],dl:[],
  blocks:[
+ ["Chuyên môn trong ngành",["Hoạch định và quản trị nguồn nhân lực.", "Tuyển dụng đào tạo bồi dưỡng, bổ nhiệm nhân sự.", "Đào tạo và phát triển nhân lực.", "Quản trị tiền lương và đãi ngộ.", "Quản trị nhân lực quốc tế.", "Văn hoá tổ chức và tâm lý học nhân sự.", "Ứng dụng công nghệ trong quản trị nhân lực."]],
  ["Cơ hội nghề nghiệp","SV ra trường đảm nhận trách nhiệm phát triển đội ngũ nhân lực cho mọi tổ chức, công ty trong hệ thống công hay doanh nghiệp; Điều hành các công ty cung ứng nguồn nhân lực cho thị trường lao động."],
  ["image","img-kdql/kdql-quan-tri-nhan-luc (1).png","Hình ảnh ngành quản trị nhân lực"],
  ["Sinh viên có năng lực",["Phân tích công việc & thiết kế tổ chức, hoạch định & tuyển dụng nhân lực, đánh giá thành tích & động viên nhân lực, đào tạo và phát triển nhân lực đồng thời có năng lực đảm nhận 01 nghề phụ tự chọn là: Tổ chức sự kiện hoặc Nghiệp vụ thư ký.","Nhà quản lý nhân sự cấp cơ sở (HR admin), quản lý nhân sự cấp trung (HR manager), quản lý nhân sự cấp cao - giám đốc nhân sự (CHRO), có khả năng tự khởi nghiệp & làm chủ sở hữu doanh nghiệp vừa và nhỏ."]],
  ["image","img-kdql/kdql-quan-tri-nhan-luc (2).png","Hình ảnh ngành quản trị nhân lực"],
- ["Chuyên môn trong ngành","Hoạch định và quản trị nguồn nhân lực, Tuyển dụng đào tạo bồi dưỡng, bổ nhiệm nhân sự, Đào tạo và phát triển nhân lực, Quản trị tiền lương và đãi ngộ, Quản trị nhân lực quốc tế, Văn hoá tổ chức và tâm lý học nhân sự, Ứng dụng công nghệ trong quản trị nhân lực."],
  ["Kiểm định","Chương trình đào tạo ngành Quản trị nhân lực đạt chuẩn kiểm định chất lượng giáo dục của Bộ Giáo dục và đào tạo Việt Nam."]]}
 ];
 
@@ -328,8 +345,8 @@ document.getElementById("majors").innerHTML=MAJORS.map((m,i)=>`
   <div class="cols">
     <div class="main">${m.blocks.map(block).join("")}</div>
     <aside class="side">
-      <h4>Tổ hợp XT</h4><p class="combo">${m.combo}</p>
-      <h4>Mã xét tuyển tại Đà Nẵng</h4>${rows(m.dn)}
+      <h4>TỔ HỢP XÉT TUYỂN</h4><p class="combo">${m.combo}</p>
+      <h4>Mã xét tuyển tại cơ sở chính Đà Nẵng</h4>${rows(m.dn)}
       ${m.dl.length?`<h4>Mã xét tuyển tại Phân hiệu Đắk Lắk</h4>${rows(m.dl)}`:""}
       <a class="btn" href="${LINK}">${m.cta}</a>
     </aside>
@@ -342,7 +359,8 @@ if(majorSelect) majorSelect.insertAdjacentHTML("beforeend",MAJORS.map(m=>`<optio
 /* ===== KẾT NỐI GOOGLE SHEET =====
    1) Triển khai file google-apps-script.gs thành Web App (xem hướng dẫn trong file đó).
    2) Dán URL Web App (kết thúc bằng /exec) vào dòng dưới. */
-const SHEETS_WEB_APP_URL="https://script.google.com/macros/s/AKfycbzec-N2p5oc1SyPKmps_8mDBktkNJMA_PPA7_Cs-YanBf-o2Nv1EvvQMzRZ0e5IIpYu/exec";
+const SHEETS_WEB_APP_URL="https://script.google.com/macros/s/AKfycbxosqtxEYDrAZcXebA48314v2MY_suNFKP1n1Y085d302Hh9ffFFMGpOMpIjHjCWYgh/exec";
+const FORM_TAB_KEY="KHOI-KDQL";
 
 const leadForm=document.getElementById("lead-form");
 const statusEl=document.getElementById("lead-form-status");
@@ -351,6 +369,7 @@ leadForm.addEventListener("submit",async event=>{
   event.preventDefault();
   if(!SHEETS_WEB_APP_URL){setStatus("Biểu mẫu chưa được kết nối với Google Sheet. Vui lòng liên hệ tư vấn tuyển sinh.","err");return;}
   const data=new FormData(leadForm);
+  data.set("tab",FORM_TAB_KEY);
   if(data.get("website")){leadForm.reset();return;} /* chống bot */
   for(const [k,v] of data.entries()) if(typeof v==="string") data.set(k,v.trim());
   const q=new URLSearchParams(location.search);
